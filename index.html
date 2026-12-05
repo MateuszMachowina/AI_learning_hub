@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Learning Hub - Platforma edukacyjna do nauki sztucznej inteligencji">
+    <title>AI Learning Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header / Top Bar -->
+        <header class="top-bar" role="banner">
+            <div class="top-bar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Przełącz menu nawigacji" aria-expanded="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <a href="#" class="logo" aria-label="AI Learning Hub - Strona główna">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>AI Learning Hub</span>
+                </a>
+            </div>
+            
+            <div class="top-bar-center">
+                <div class="search-container" role="search">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="globalSearch" placeholder="Szukaj w podręczniku..." aria-label="Wyszukiwarka globalna">
+                    <div class="search-results" id="searchResults" role="listbox" aria-label="Wyniki wyszukiwania"></div>
+                </div>
+            </div>
+            
+            <div class="top-bar-right">
+                <button class="icon-btn" id="themeToggle" aria-label="Przełącz motyw" aria-pressed="false">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="user-menu">
+                    <button class="icon-btn" id="userMenuBtn" aria-label="Menu użytkownika" aria-expanded="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown" role="menu">
+                        <div class="user-info">
+                            <div class="user-avatar">U</div>
+                            <div class="user-details">
+                                <span class="user-name">Użytkownik</span>
+                                <span class="user-streak">Serię: 0 dni</span>
+                            </div>
+                        </div>
+                        <hr class="dropdown-divider">
+                        <button class="dropdown-item" id="exportProgress" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Eksportuj postępy
+                        </button>
+                        <button class="dropdown-item" id="importProgress" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Importuj postępy
+                        </button>
+                        <button class="dropdown-item danger" id="resetProgress" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            Resetuj postępy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="main-layout" role="main">
+            <!-- Left Sidebar - Navigation -->
+            <aside class="sidebar sidebar-left" id="leftSidebar" role="navigation" aria-label="Nawigacja podręcznika">
+                <div class="sidebar-header">
+                    <h2>Podręcznik</h2>
+                    <button class="icon-btn sidebar-toggle" id="leftSidebarToggle" aria-label="Zwiń panel nawigacji">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="sidebar-content">
+                    <nav class="navigation-tree" id="navigationTree" role="tree" aria-label="Struktura podręcznika"></nav>
+                </div>
+                <div class="sidebar-footer">
+                    <div class="overall-progress" id="overallProgress">
+                        <div class="progress-info">
+                            <span class="progress-label">Ogólny postęp</span>
+                            <span class="progress-value" id="overallProgressValue">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Mobile sidebar overlay -->
+            <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+            <!-- Center Panel - Content -->
+            <section class="content-panel" id="contentPanel" role="region" aria-label="Treść podręcznika">
+                <!-- Dashboard View -->
+                <div class="dashboard-view" id="dashboardView" role="region" aria-label="Pulpit nawigacyjny">
+                    <div class="dashboard-header">
+                        <h1>AI Learning Hub</h1>
+                        <p class="dashboard-subtitle">Twój osobisty przewodnik po świecie sztucznej inteligencji</p>
+                    </div>
+                    
+                    <div class="dashboard-stats" id="dashboardStats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="totalProgress">0%</span>
+                                <span class="stat-label">Całkowity postęp</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="readTopics">0</span>
+                                <span class="stat-label">Przeczytane zagadnienia</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <line x1="6" y1="8" x2="18" y2="8"></line>
+                                    <line x1="6" y1="12" x2="14" y2="12"></line>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="masteredCards">0</span>
+                                <span class="stat-label">Opanowane fiszki</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="dueCards">0</span>
+                                <span class="stat-label">Fiszki do powtórki</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-chapters" id="dashboardChapters">
+                        <h2>Postęp wg rozdziałów</h2>
+                        <div class="chapters-grid" id="chaptersGrid"></div>
+                    </div>
+
+                    <div class="dashboard-actions">
+                        <button class="btn btn-primary btn-lg" id="continueLearning">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Kontynuuj naukę
+                        </button>
+                        <button class="btn btn-secondary btn-lg" id="startReview">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <polyline points="23 20 23 14 17 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                            Rozpocznij powtórkę
+                        </button>
+                    </div>
+
+                    <div class="dashboard-recent" id="dashboardRecent">
+                        <h2>Ostatnio otwierane</h2>
+                        <div class="recent-items" id="recentItems">
+                            <p class="empty-state">Nie otworzono jeszcze żadnych zagadnień</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Textbook View -->
+                <div class="textbook-view hidden" id="textbookView" role="region" aria-label="Widok podręcznika">
+                    <article class="textbook-content" id="textbookContent">
+                        <div class="content-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <h2>Wybierz zagadnienie z menu</h2>
+                            <p>Nawiguj po strukturze podręcznika w lewym panelu, aby rozpocząć naukę.</p>
+                        </div>
+                    </article>
+                    
+                    <nav class="content-navigation" id="contentNavigation" aria-label="Nawigacja między zagadnieniami">
+                        <button class="btn btn-secondary" id="prevTopic" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            Poprzednie zagadnienie
+                        </button>
+                        <button class="btn btn-primary" id="markRead">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Oznacz jako przeczytane
+                        </button>
+                        <button class="btn btn-primary" id="openFlashcards" style="display: none;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <line x1="6" y1="8" x2="18" y2="8"></line>
+                                <line x1="6" y1="12" x2="14" y2="12"></line>
+                            </svg>
+                            Otwórz fiszki
+                        </button>
+                        <button class="btn btn-secondary" id="nextTopic" disabled>
+                            Następne zagadnienie
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </nav>
+                </div>
+            </section>
+
+            <!-- Right Sidebar - Context -->
+            <aside class="sidebar sidebar-right" id="rightSidebar" role="complementary" aria-label="Kontekst nauki">
+                <div class="sidebar-header">
+                    <h2>Kontekst</h2>
+                    <button class="icon-btn sidebar-toggle" id="rightSidebarToggle" aria-label="Zwiń panel kontekstu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="sidebar-content">
+                    <div class="context-panel" id="contextPanel">
+                        <div class="context-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <p>Wybierz zagadnienie, aby zobaczyć kontekst nauki</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Flashcards Modal/View -->
+        <div class="flashcards-view hidden" id="flashcardsView" role="region" aria-label="Moduł fiszek">
+            <div class="flashcards-header">
+                <div class="flashcards-title">
+                    <h2>Fiszki</h2>
+                    <span class="flashcards-counter" id="flashcardsCounter">0 / 0</span>
+                </div>
+                <div class="flashcards-controls">
+                    <select id="studyMode" aria-label="Tryb nauki">
+                        <option value="new">Nauka nowego materiału</option>
+                        <option value="review">Powtórka</option>
+                        <option value="all">Wszystkie fiszki</option>
+                    </select>
+                    <button class="icon-btn" id="closeFlashcards" aria-label="Zamknij fiszki">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flashcards-progress" id="flashcardsProgress">
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span class="stat-number" id="fcTotal">0</span>
+                        <span class="stat-text">Wszystkie</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="stat-number" id="fcMastered">0</span>
+                        <span class="stat-text">Opanowane</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="stat-number" id="fcDifficult">0</span>
+                        <span class="stat-text">Trudne</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="stat-number" id="fcUnknown">0</span>
+                        <span class="stat-text">Nieznane</span>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="fcProgressFill" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percent" id="fcProgressPercent">0%</span>
+                </div>
+            </div>
+
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Fiszka - kliknij aby odwrócić">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-header">
+                                <span class="flashcard-chapter" id="fcChapter"></span>
+                                <span class="flashcard-topic" id="fcTopic"></span>
+                            </div>
+                            <div class="flashcard-question" id="fcQuestion"></div>
+                            <div class="flashcard-hint">Kliknij lub naciśnij Spację, aby odkryć odpowiedź</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-header">
+                                <span class="flashcard-chapter" id="fcChapterBack"></span>
+                                <span class="flashcard-topic" id="fcTopicBack"></span>
+                            </div>
+                            <div class="flashcard-answer" id="fcAnswer"></div>
+                            <div class="flashcard-example" id="fcExample" style="display: none;"></div>
+                            <div class="flashcard-business" id="fcBusiness" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-navigation" id="flashcardNavigation">
+                <button class="btn btn-secondary" id="prevCard" disabled>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    Poprzednia
+                </button>
+                <div class="rating-buttons" id="ratingButtons" style="display: none;">
+                    <button class="btn btn-danger rating-btn" data-rating="unknown" aria-label="Nie znam">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Nie znam
+                    </button>
+                    <button class="btn btn-warning rating-btn" data-rating="difficult" aria-label="Trudne">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        Trudne
+                    </button>
+                    <button class="btn btn-success rating-btn" data-rating="known" aria-label="Znam">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Znam
+                    </button>
+                </div>
+                <button class="btn btn-secondary" id="nextCard" disabled>
+                    Następna
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flashcard-filters" id="flashcardFilters">
+                <h3>Filtruj fiszki</h3>
+                <div class="filter-tree" id="filterTree"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer" role="contentinfo">
+            <p>AI Learning Hub — Platforma edukacyjna do nauki AI</p>
+            <p class="version">v1.0 | Dane z <code>wiedza.md</code></p>
+        </footer>
+    </div>
+
+    <!-- Import Progress Modal -->
+    <dialog class="modal" id="importModal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3>Importuj postępy</h3>
+                <button class="icon-btn" id="closeImportModal" aria-label="Zamknij">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </header>
+            <div class="modal-body">
+                <p>Wybierz plik JSON z wyeksportowanymi postępami:</p>
+                <input type="file" id="importFile" accept=".json" hidden>
+                <button class="btn btn-primary" id="selectImportFile">Wybierz plik</button>
+                <div class="import-preview" id="importPreview" style="display: none;"></div>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-secondary" id="cancelImport">Anuluj</button>
+                <button class="btn btn-primary" id="confirmImport" disabled>Importuj</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <!-- Confirmation Modal -->
+    <dialog class="modal" id="confirmModal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="confirmTitle">Potwierdzenie</h3>
+            </header>
+            <div class="modal-body">
+                <p id="confirmMessage"></p>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-secondary" id="confirmCancel">Anuluj</button>
+                <button class="btn btn-danger" id="confirmOk">Potwierdź</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/markdown-parser.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/flashcards.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
